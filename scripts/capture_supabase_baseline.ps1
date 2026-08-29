@@ -164,6 +164,7 @@ if ($lintExit -ne 0) {
 }
 
 $localRebuild = 'NOT RUN - Docker unavailable'
+$localAcceptance = 'NOT RUN - Docker unavailable'
 $dockerReady = $false
 if (Get-Command docker -ErrorAction SilentlyContinue) {
     & docker info *> $null
@@ -185,6 +186,15 @@ if ($dockerReady) {
         throw "Local database lint failed. Review $CaptureDir/local-db-lint.txt"
     }
     $localRebuild = 'PASS - supabase db reset completed locally and local ERROR-level lint passed'
+
+    Write-Host 'Running local Stage 1-3 pgTAP acceptance tests...'
+    $testOutput = (& supabase test db 2>&1 | Out-String)
+    $testExit = $LASTEXITCODE
+    $testOutput | Set-Content -Encoding UTF8 "$CaptureDir/local-stage-1-3-tests.txt"
+    if ($testExit -ne 0) {
+        throw "Local Stage 1-3 pgTAP acceptance tests failed. Review $CaptureDir/local-stage-1-3-tests.txt"
+    }
+    $localAcceptance = 'PASS - local Stage 1-3 pgTAP suite passed'
 } else {
     Write-Warning 'Docker is not available/running. Baseline capture is complete, but clean local rebuild proof remains pending.'
 }
@@ -214,8 +224,9 @@ Every later already-applied remote migration version is represented by a documen
 
 Linked ERROR-level DB lint: PASS
 Local rebuild: $localRebuild
+Local Stage 1-3 acceptance: $localAcceptance
 
-Review `migration-list.txt`, `linked-db-lint.txt`, and (when created) `local-db-lint.txt` before committing capture output.
+Review `migration-list.txt`, `linked-db-lint.txt`, `local-db-lint.txt`, and `local-stage-1-3-tests.txt` when present before committing capture output.
 "@
 $status | Set-Content -Encoding UTF8 "$CaptureDir/BASELINE_CAPTURE_STATUS.md"
 
