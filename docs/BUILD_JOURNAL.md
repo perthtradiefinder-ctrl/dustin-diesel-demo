@@ -15,9 +15,11 @@ No UI work, Netlify deployment, vendor integration, or Stage 4+ feature implemen
 ### Controlled resources
 
 - GitHub: `perthtradiefinder-ctrl/dustin-diesel-demo`
+- Supabase organisation: `Dustin & Diesel`
 - Supabase: `Dustin-Diesel-Demo`
 - Supabase project ref: `qalqydxztrmujbzixulr`
 - Region: `ap-southeast-2`
+- Supabase plan: Free
 
 No changes were made to `trade-quote-bot` or any unrelated repository/database/deployment.
 
@@ -145,10 +147,65 @@ The dedicated GitHub repository was created after the live Supabase database and
 
 This prevents a truthful claim that the database can currently be rebuilt from the dedicated GitHub repository alone.
 
-### Exact next action
+---
 
-From the dedicated Dustin & Diesel workspace only, capture the complete live Supabase schema/migration baseline into `dustin-diesel-demo` using a controlled Supabase CLI baseline / `db pull` workflow. Review it against the authoritative sources and prove a clean rebuild.
+## 2026-08-30 — Baseline capture authorised and prepared
 
-Do not pull migration source from `trade-quote-bot`, `trainer-paperwork-tools`, or another repository.
+Owner authorised: **Proceed with baseline capture**.
 
-Stop at this checkpoint for owner confirmation before performing that baseline capture or moving beyond Stage 3.
+### Resource isolation reverified
+
+Supabase now has a dedicated `Dustin & Diesel` organisation on the Free plan containing the `Dustin-Diesel-Demo` project. The unrelated `trade-quote-agent` / `trade-quote-bot` project is in a separate organisation and is not part of this capture.
+
+### Live migration history recorded
+
+The known remote migration versions from `20260826034200_stages_1_3_core` through `20260829172822_stage_1_3_post_lint_acceptance` were recorded in `docs/REMOTE_MIGRATION_HISTORY_2026-08-30.md`.
+
+### Baseline capture tooling committed
+
+Added:
+
+- `scripts/capture_supabase_baseline.ps1`
+- `docs/BASELINE_CAPTURE_RUNBOOK.md`
+- `docs/REMOTE_MIGRATION_HISTORY_2026-08-30.md`
+- `.gitignore` protection for local Supabase state and secrets
+
+The capture script is explicitly bound to:
+
+- GitHub repo containing `dustin-diesel-demo`
+- Supabase project `Dustin-Diesel-Demo`
+- project ref `qalqydxztrmujbzixulr`
+
+It stops if an unrelated repo is detected.
+
+### Capture method
+
+The script uses a **read-only remote schema dump** for `public` and `private`. It does not use a remote data dump. Synthetic data is reconstructed through `public.dd_reset_demo()`.
+
+It does not run:
+
+- `supabase db push`
+- `supabase db reset --linked`
+- remote seed/reset
+
+The migration reconstruction strategy places the current live custom schema at the earliest known migration version and creates documented no-op placeholders for later already-applied versions. This preserves the known remote migration-version sequence without pretending the original historical SQL files are available.
+
+### Verification already completed through connected Supabase controls
+
+Before CLI capture:
+
+- dedicated project confirmed healthy;
+- six demo roles confirmed;
+- 50 synthetic people / 54 work items confirmed after deterministic reset;
+- 86 RLS policies confirmed;
+- security advisor after hardening: 0 lints.
+
+### Current blocker / next action
+
+The remaining step requires the local Supabase CLI because the schema dump must be written into the local Git working tree. ChatGPT's connected Supabase management actions can query and migrate the remote database but cannot write a `pg_dump` directly into the user's local Codex filesystem.
+
+Run the committed capture script from **Codex Local**. If Supabase requests a database password, enter it directly in the terminal; never paste it into chat or commit it.
+
+After the script completes, inspect `docs/baseline-capture/BASELINE_CAPTURE_STATUS.md`. If Docker is available, the script also attempts a clean local `supabase db reset`; otherwise clean-rebuild proof remains the next controlled verification gate.
+
+No Stage 4 work is authorised.
