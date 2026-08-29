@@ -1,0 +1,54 @@
+{
+  "project": "Dustin & Diesel",
+  "demo_site": "Perth Training",
+  "reset_function": "public.dd_reset_demo()",
+  "project_ref": "qalqydxztrmujbzixulr",
+  "synthetic_only": true,
+  "expected_counts": {
+    "people": 50,
+    "work_items": 54,
+    "ready_checks": 50,
+    "app_users": 6,
+    "ready": 5,
+    "blocked": 6,
+    "approaching_expiry": 30,
+    "expired": 32,
+    "required_not_completed": 31,
+    "in_progress": 5,
+    "missing_signatures": 20,
+    "paperwork_check_required": 5,
+    "ready_to_file": 5,
+    "open_permits": 6,
+    "external_requests": 6,
+    "recurring_tasks_due": 3,
+    "handover_items": 50
+  },
+  "workflow_status_counts": {
+    "Planned": 4,
+    "Ready Check Required": 7,
+    "Ready": 5,
+    "Blocked": 6,
+    "In Progress": 5,
+    "Delivered": 5,
+    "Paperwork Check Required": 5,
+    "Ready to File": 5,
+    "Filed or Sent": 4,
+    "Closed": 4,
+    "Query": 4
+  },
+  "requirement_status_counts": {
+    "Current": 215,
+    "Expiring": 30,
+    "Expired": 32,
+    "Required Not Completed": 31,
+    "Query": 26
+  },
+  "stage_3_demo_roles": [
+    "trainer_assessor",
+    "training_admin",
+    "training_manager",
+    "supervisor",
+    "read_only_auditor",
+    "demo_admin"
+  ]
+}
