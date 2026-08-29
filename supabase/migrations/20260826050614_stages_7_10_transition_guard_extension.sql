@@ -1,0 +1,36 @@
+-- RECONSTRUCTED CURRENT-SCHEMA BASELINE — RLS POLICIES PART 1
+-- Historical version retained for remote-history alignment.
+
+CREATE POLICY app_configuration_insert_demo_admin ON public.app_configuration AS PERMISSIVE FOR INSERT TO authenticated WITH CHECK (((organisation_id = dd_current_org_id()) AND dd_is_demo_admin()));
+CREATE POLICY app_configuration_read_own_org ON public.app_configuration AS PERMISSIVE FOR SELECT TO authenticated USING ((organisation_id = dd_current_org_id()));
+CREATE POLICY app_configuration_update_demo_admin ON public.app_configuration AS PERMISSIVE FOR UPDATE TO authenticated USING (((organisation_id = dd_current_org_id()) AND dd_is_demo_admin())) WITH CHECK (((organisation_id = dd_current_org_id()) AND dd_is_demo_admin()));
+CREATE POLICY app_users_read_own_org ON public.app_users AS PERMISSIVE FOR SELECT TO authenticated USING ((organisation_id = dd_current_org_id()));
+CREATE POLICY assessment_signatures_insert_training_staff ON public.assessment_signatures AS PERMISSIVE FOR INSERT TO authenticated WITH CHECK (((organisation_id = dd_current_org_id()) AND dd_is_training_staff()));
+CREATE POLICY assessment_signatures_read_own_org ON public.assessment_signatures AS PERMISSIVE FOR SELECT TO authenticated USING ((organisation_id = dd_current_org_id()));
+CREATE POLICY assessment_signatures_update_training_staff ON public.assessment_signatures AS PERMISSIVE FOR UPDATE TO authenticated USING (((organisation_id = dd_current_org_id()) AND dd_is_training_staff())) WITH CHECK (((organisation_id = dd_current_org_id()) AND dd_is_training_staff()));
+CREATE POLICY assessment_steps_insert_training_staff ON public.assessment_steps AS PERMISSIVE FOR INSERT TO authenticated WITH CHECK (((organisation_id = dd_current_org_id()) AND dd_is_training_staff()));
+CREATE POLICY assessment_steps_read_own_org ON public.assessment_steps AS PERMISSIVE FOR SELECT TO authenticated USING ((organisation_id = dd_current_org_id()));
+CREATE POLICY assessment_steps_update_training_staff ON public.assessment_steps AS PERMISSIVE FOR UPDATE TO authenticated USING (((organisation_id = dd_current_org_id()) AND dd_is_training_staff())) WITH CHECK (((organisation_id = dd_current_org_id()) AND dd_is_training_staff()));
+CREATE POLICY assessments_insert_training_staff ON public.assessments AS PERMISSIVE FOR INSERT TO authenticated WITH CHECK (((organisation_id = dd_current_org_id()) AND dd_is_training_staff()));
+CREATE POLICY assessments_read_own_org ON public.assessments AS PERMISSIVE FOR SELECT TO authenticated USING ((organisation_id = dd_current_org_id()));
+CREATE POLICY assessments_update_training_staff ON public.assessments AS PERMISSIVE FOR UPDATE TO authenticated USING (((organisation_id = dd_current_org_id()) AND dd_is_training_staff())) WITH CHECK (((organisation_id = dd_current_org_id()) AND dd_is_training_staff()));
+CREATE POLICY audit_events_read_admin_manager ON public.audit_events AS PERMISSIVE FOR SELECT TO authenticated USING (((organisation_id = dd_current_org_id()) AND dd_is_admin_or_manager()));
+CREATE POLICY closeout_items_insert_training_staff ON public.closeout_items AS PERMISSIVE FOR INSERT TO authenticated WITH CHECK (((organisation_id = dd_current_org_id()) AND dd_is_training_staff()));
+CREATE POLICY closeout_items_read_own_org ON public.closeout_items AS PERMISSIVE FOR SELECT TO authenticated USING ((organisation_id = dd_current_org_id()));
+CREATE POLICY closeout_items_update_training_staff ON public.closeout_items AS PERMISSIVE FOR UPDATE TO authenticated USING (((organisation_id = dd_current_org_id()) AND dd_is_training_staff())) WITH CHECK (((organisation_id = dd_current_org_id()) AND dd_is_training_staff()));
+CREATE POLICY departments_read_own_org ON public.departments AS PERMISSIVE FOR SELECT TO authenticated USING ((organisation_id = dd_current_org_id()));
+CREATE POLICY development_actions_insert_training_staff ON public.development_actions AS PERMISSIVE FOR INSERT TO authenticated WITH CHECK (((organisation_id = dd_current_org_id()) AND dd_is_training_staff()));
+CREATE POLICY development_actions_read_own_org ON public.development_actions AS PERMISSIVE FOR SELECT TO authenticated USING ((organisation_id = dd_current_org_id()));
+CREATE POLICY development_actions_update_training_staff ON public.development_actions AS PERMISSIVE FOR UPDATE TO authenticated USING (((organisation_id = dd_current_org_id()) AND dd_is_training_staff())) WITH CHECK (((organisation_id = dd_current_org_id()) AND dd_is_training_staff()));
+CREATE POLICY evidence_items_insert_training_staff ON public.evidence_items AS PERMISSIVE FOR INSERT TO authenticated WITH CHECK (((organisation_id = dd_current_org_id()) AND dd_is_training_staff()));
+CREATE POLICY evidence_items_read_own_org ON public.evidence_items AS PERMISSIVE FOR SELECT TO authenticated USING ((organisation_id = dd_current_org_id()));
+CREATE POLICY evidence_items_update_training_staff ON public.evidence_items AS PERMISSIVE FOR UPDATE TO authenticated USING (((organisation_id = dd_current_org_id()) AND dd_is_training_staff())) WITH CHECK (((organisation_id = dd_current_org_id()) AND dd_is_training_staff()));
+CREATE POLICY field_interactions_insert_training_staff ON public.field_interactions AS PERMISSIVE FOR INSERT TO authenticated WITH CHECK (((organisation_id = dd_current_org_id()) AND dd_is_training_staff()));
+CREATE POLICY field_interactions_read_own_org ON public.field_interactions AS PERMISSIVE FOR SELECT TO authenticated USING ((organisation_id = dd_current_org_id()));
+CREATE POLICY field_interactions_update_training_staff ON public.field_interactions AS PERMISSIVE FOR UPDATE TO authenticated USING (((organisation_id = dd_current_org_id()) AND dd_is_training_staff())) WITH CHECK (((organisation_id = dd_current_org_id()) AND dd_is_training_staff()));
+CREATE POLICY human_outcomes_insert_authorised ON public.human_outcomes AS PERMISSIVE FOR INSERT TO authenticated WITH CHECK (((organisation_id = dd_current_org_id()) AND dd_work_item_in_current_site(work_item_id) AND dd_can_enter_human_outcome()));
+CREATE POLICY human_outcomes_read_own_site ON public.human_outcomes AS PERMISSIVE FOR SELECT TO authenticated USING (((organisation_id = dd_current_org_id()) AND dd_work_item_in_current_site(work_item_id)));
+CREATE POLICY human_outcomes_update_authorised ON public.human_outcomes AS PERMISSIVE FOR UPDATE TO authenticated USING (((organisation_id = dd_current_org_id()) AND dd_work_item_in_current_site(work_item_id) AND dd_can_enter_human_outcome())) WITH CHECK (((organisation_id = dd_current_org_id()) AND dd_work_item_in_current_site(work_item_id) AND dd_can_enter_human_outcome()));
+CREATE POLICY imports_insert_admin ON public.imports AS PERMISSIVE FOR INSERT TO authenticated WITH CHECK (((organisation_id = dd_current_org_id()) AND dd_can_manage_imports()));
+CREATE POLICY imports_read_own_org ON public.imports AS PERMISSIVE FOR SELECT TO authenticated USING ((organisation_id = dd_current_org_id()));
+CREATE POLICY imports_update_admin ON public.imports AS PERMISSIVE FOR UPDATE TO authenticated USING (((organisation_id = dd_current_org_id()) AND dd_can_manage_imports())) WITH CHECK (((organisation_id = dd_current_org_id()) AND dd_can_manage_imports()));
