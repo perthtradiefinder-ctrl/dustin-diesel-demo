@@ -1,56 +1,63 @@
 # Dustin & Diesel Supabase migration status
 
-## Controlled project
+## Controlled resources
 
-Supabase project: `Dustin-Diesel-Demo`
+- GitHub: `perthtradiefinder-ctrl/dustin-diesel-demo`
+- Supabase organisation: `Dustin & Diesel`
+- Supabase project: `Dustin-Diesel-Demo`
+- Project ref: `qalqydxztrmujbzixulr`
+- Region: `ap-southeast-2`
 
-Project ref: `qalqydxztrmujbzixulr`
+This repository must never operate on `trade-quote-bot`, `trainer-paperwork-tools`, or any unrelated resource.
 
-Region: `ap-southeast-2`
+## Reconstructed migration baseline
 
-This repository must never be used to operate on `trade-quote-bot` or any unrelated Supabase project.
+The live Dustin & Diesel database existed before this dedicated repository, so the original historical SQL files were unavailable here. The repository now contains a **reconstructed current-schema baseline** derived directly from the controlled live Supabase catalog and function definitions.
 
-## Current live reconciliation migrations
+The known remote migration versions are preserved as filenames. Versions needed to reconstruct the current state contain consolidated current DDL/function/policy/seed definitions. Historical versions whose final effects are already consolidated are explicit documented no-op placeholders.
 
-The following migrations were applied to the controlled Dustin & Diesel Supabase project during the Stage 1–3 reconciliation on 2026-08-30 (Perth time):
+This is intentionally a **current-state reconstruction**, not a claim that the exact historical SQL text has been recovered.
 
-- `20260829172037_stage_1_3_role_enum_and_site_scope`
-- `20260829172127_stage_1_3_role_security_reconciliation`
-- `20260829172144_stage_1_3_demo_role_seed_persistence`
-- `20260829172225_stage_1_3_state_and_readiness_guards`
-- `20260829172328_stage_1_3_reconciliation_acceptance_1`
-- `20260829172447_stage_1_3_identity_actor_hardening`
-- `20260829172502_stage_1_3_reconciliation_acceptance_2_v3`
-- `20260829172524_stage_1_3_reconciliation_reset_verify`
-- `20260829172616_stage_1_3_audit_acceptance_and_final_reset`
-- `20260829172807_stage_1_3_security_definer_lint_hardening`
-- `20260829172822_stage_1_3_post_lint_acceptance`
+The reconstruction now covers:
 
-## Important baseline gap
+- 10 Dustin & Diesel enum types;
+- all 34 public application tables;
+- primary, unique, check and foreign-key constraints;
+- current non-constraint indexes;
+- RLS enabled on all 34 application tables;
+- all 86 current RLS policies;
+- private/public identity and authorization helpers;
+- workflow/readiness/human-outcome guards;
+- operational service functions;
+- deterministic base reset and Stage 4–10 synthetic seed extensions already present in the live database;
+- 17 `security_invoker` views;
+- current application triggers;
+- controlled grants and security-definer execution hardening;
+- deterministic synthetic seed entrypoint `supabase/seed.sql`.
 
-The live project already contained older migrations covering Stages 1–10 before the dedicated `dustin-diesel-demo` GitHub repository was created. Those historical SQL migration files are not yet present in this repository.
+## Verification status
 
-Therefore, do **not** claim Stage 1 is fully source-controlled or reproducible from GitHub yet.
+The source-control gap has been substantially closed, but **Stage 1 is not yet final PASS** until this reconstructed migration set is applied from scratch to an isolated empty Supabase database and compared against the controlled live baseline.
 
-Before Stage 1 can receive final acceptance, capture the full live schema/migration baseline into this repository using the Supabase CLI from the dedicated Dustin & Diesel workspace (for example a controlled `supabase db pull` / baseline workflow), review the generated SQL, and prove a clean rebuild from version-controlled migrations.
+Docker is not required for that proof. The approved verification route is a temporary isolated Supabase project under the `Dustin & Diesel` organisation, followed by schema/count/security/transition acceptance tests. The live `Dustin-Diesel-Demo` project will not be reset or rebuilt for this verification.
 
-Do not source those missing migrations from `trade-quote-bot`, `trainer-paperwork-tools`, or any unrelated repository.
+## Current live safety position
 
-## Current safety position
+The controlled live database currently enforces:
 
-The live database has been reconciled so that:
-
-- Ready and Blocked are alternative outcomes of Ready Check.
-- `Blocked -> In Progress` is rejected.
-- `Blocked -> Ready` is rejected; the item must return to `Ready Check Required`.
-- `Delivered -> Closed` is rejected.
-- stale/incomplete required readiness data fails closed.
-- human outcomes are restricted to authorised Trainer Assessor / Demo Administrator test authority.
-- Manager / Approver is not an ordinary operational editor.
-- Read Only / Auditor is read-only.
-- Demo Administrator owns technical/demo configuration actions.
-- reset functions remain service-role only.
+- Ready and Blocked are alternative Ready Check outcomes;
+- `Planned -> Ready` is rejected;
+- `Blocked -> Ready` is rejected;
+- `Blocked -> In Progress` is rejected;
+- a blocked item must return through `Ready Check Required` and a fresh valid Ready Check;
+- `Delivered -> Closed` is rejected;
+- stale/incomplete/unverifiable required readiness information fails closed;
+- professional human outcomes remain separate from administrative status;
+- Training Administrator cannot enter assessor competency outcomes;
+- Manager / Approver is not an ordinary operational editor;
+- Read Only / Auditor cannot write operational records;
+- Demo Administrator owns technical/demo configuration;
+- reset/seed technical functions are privileged;
 - all six approved demo roles persist through deterministic reset.
-- Supabase security advisor currently reports no security lints.
 
-Performance advisor information notices remain for some pre-existing later-stage foreign-key indexes. They are not security defects and are not being changed during the Stage 1–3-only reconciliation.
+The live Supabase security advisor currently reports zero security lints. Performance advisor notices are information-level and are outside this Stage 1–3 reconstruction unless they become acceptance blockers.
